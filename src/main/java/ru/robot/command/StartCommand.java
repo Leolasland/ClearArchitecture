@@ -1,10 +1,5 @@
 package ru.robot.command;
 
-import ru.robot.domain.Robot;
+public record StartCommand() implements Command {
 
-public final class StartCommand implements Command {
-    @Override
-    public String execute(Robot robot) {
-        return robot.start();
-    }
 }

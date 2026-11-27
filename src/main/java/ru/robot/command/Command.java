@@ -1,7 +1,5 @@
 package ru.robot.command;
 
-import ru.robot.domain.Robot;
+public sealed interface Command permits MoveCommand, TurnCommand, SetCommand, StartCommand, StopCommand {
 
-public interface Command {
-    String execute(Robot robot);
 }

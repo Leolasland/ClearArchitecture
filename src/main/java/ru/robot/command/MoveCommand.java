@@ -1,16 +1,5 @@
 package ru.robot.command;
 
-import ru.robot.domain.Robot;
+public record MoveCommand(int distance) implements Command {
 
-public final class MoveCommand implements Command {
-    private final int distance;
-
-    public MoveCommand(int distance) {
-        this.distance = distance;
-    }
-
-    @Override
-    public String execute(Robot robot) {
-        return robot.move(distance);
-    }
 }

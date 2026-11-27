@@ -3,45 +3,39 @@ package ru.robot.parser;
 import ru.robot.command.*;
 import ru.robot.domain.CleaningState;
 
-import java.util.Map;
-
 public final class CommandParser {
 
-    @FunctionalInterface
-    private interface Factory {
-        Command create(String[] parts);
-    }
-
-    private static final Map<String, Factory> FACTORIES = Map.of(
-            "move", parts -> {
-                validateArgs(parts, 2);
-                return new MoveCommand(Integer.parseInt(parts[1]));
-            },
-            "turn", parts -> {
-                validateArgs(parts, 2);
-                return new TurnCommand(Integer.parseInt(parts[1]));
-            },
-            "set", parts -> {
-                validateArgs(parts, 2);
-                return new SetCommand(CleaningState.fromString(parts[1]));
-            },
-            "start", parts -> {
-                validateArgs(parts, 1);
-                return new StartCommand();
-            },
-            "stop", parts -> {
-                validateArgs(parts, 1);
-                return new StopCommand();
-            }
-    );
-
     public Command parse(String line) {
-        String[] parts = line.split("\\s+");
-        Factory factory = FACTORIES.get(parts[0]);
-        if (factory == null) {
-            throw new IllegalArgumentException("Unknown command: '" + parts[0] + "'");
+        String trimmed = line.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("Пустая строка команды");
         }
-        return factory.create(parts);
+        String[] parts = trimmed.split("\\s+");
+        String name = parts[0];
+
+        return switch (name) {
+            case "move" -> {
+                validateArgs(parts, 2);
+                yield new MoveCommand(Integer.parseInt(parts[1]));
+            }
+            case "turn" -> {
+                validateArgs(parts, 2);
+                yield new TurnCommand(Integer.parseInt(parts[1]));
+            }
+            case "set" -> {
+                validateArgs(parts, 2);
+                yield new SetCommand(CleaningState.fromString(parts[1]));
+            }
+            case "start" -> {
+                validateArgs(parts, 1);
+                yield new StartCommand();
+            }
+            case "stop" -> {
+                validateArgs(parts, 1);
+                yield new StopCommand();
+            }
+            default -> throw new IllegalArgumentException("Неизвестная команда: '" + name + "'");
+        };
     }
 
     private static void validateArgs(String[] args, int expectedLength) {
