@@ -1,8 +1,16 @@
-from robot_api import Robot
+from cleaner.pure_robot import CleanerRobot, make, RobotState, WATER
 
-bot = Robot()
-bot.start().move(10).turn(90).move(5).set_state("soap").stop()
+messages = []
+robot = CleanerRobot(transfer=print)
 
-# Или:
-bot2 = Robot()
-bot2.run(["set brush", "start", "move 3", "turn -45", "stop"])
+initial = RobotState(0, 0, 0, WATER)
+code = [
+    "move 10",
+    "turn 90",
+    "set soap",
+    "start",
+    "move 5",
+    "stop",
+]
+result = make(robot, code, initial)
+print(result)
