@@ -1,16 +1,12 @@
-from cleaner.pure_robot import CleanerRobot, make, RobotState, WATER
+from cleaner_api import api
 
-messages = []
-robot = CleanerRobot(transfer=print)
+def main():
+    api('move 100')
+    api('turn -90')
+    api('set soap')
+    api('start')
+    api('move 50')
+    api('stop')
 
-initial = RobotState(0, 0, 0, WATER)
-code = [
-    "move 10",
-    "turn 90",
-    "set soap",
-    "start",
-    "move 5",
-    "stop",
-]
-result = make(robot, code, initial)
-print(result)
+if __name__ == "__main__":
+    main()
